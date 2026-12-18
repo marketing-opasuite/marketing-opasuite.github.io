@@ -1,0 +1,1 @@
+import"./newsletter.CCCWBT26.js";

@@ -1,0 +1,1 @@
+import{i as e,t}from"./lib.D4Ql43kV.js";var n=t(`#rng`);function r(r){let i=r*.05;t(`#cN`).textContent=r.toLocaleString(`pt-BR`),t(`#vX`).textContent=e(i),t(`#vM`).textContent=e(i),t(`#vY`).textContent=e(i*12),n.style.setProperty(`--p`,(r-1e4)/99e4*100+`%`)}n&&(n.addEventListener(`input`,()=>r(+n.value)),r(1e5));

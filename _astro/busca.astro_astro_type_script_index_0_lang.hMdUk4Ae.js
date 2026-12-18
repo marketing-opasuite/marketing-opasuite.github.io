@@ -1,0 +1,9 @@
+import{t as e}from"./lib.D4Ql43kV.js";var t=(new URLSearchParams(location.search).get(`q`)||``).trim(),n=e(`[data-bh]`),r=e(`[data-bs]`),i=e(`[data-br]`),a=e(`[data-bu]`),o=e(`#bq-pg`),s=e=>e.normalize(`NFD`).replace(/[\u0300-\u036f]/g,``).toLowerCase(),c=e=>e.replace(/[&<>"]/g,e=>({"&":`&amp;`,"<":`&lt;`,">":`&gt;`,'"':`&quot;`})[e]);if(t){o.value=t,document.title=`Busca: ${t} | Opa! Suite`;let e=await fetch(`/blog/busca.json`).then(e=>e.json()),l=s(t).split(/\s+/).filter(Boolean),u=e.map(e=>{let t=s(e.t),n=s(e.d+` `+e.c),r=s(e.x),i=0;for(let e of l){if(!(t+n+r).includes(e))return null;i+=(t.includes(e)?5:0)+(n.includes(e)?2:0)+ +!!r.includes(e)}return{p:e,n:i}}).filter(Boolean).sort((e,t)=>t.n-e.n).map(e=>e.p);u.length?(n.textContent=`Resultados para “${t}”`,r.textContent=`${u.length} ${u.length===1?`artigo encontrado`:`artigos encontrados`}.`,i.innerHTML=u.map(e=>`
+          <article class="pc">
+            <a class="pc__img" href="${e.u}" tabindex="-1" aria-hidden="true"><img src="${e.i}" alt="" loading="lazy" width="640" height="360"></a>
+            <a class="pc__cat" href="${e.cu}">${c(e.c)}</a>
+            <h2 class="pc__t"><a href="${e.u}">${c(e.t)}</a></h2>
+            <p class="pc__r">${c(e.d)}</p>
+            <div class="pc__m"><span><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg><time datetime="${e.di}">${e.dt}</time></span>
+            <a href="${e.au}"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg>${c(e.a)}</a></div>
+          </article>`).join(``),i.hidden=!1,a.hidden=!0):(n.textContent=`Nenhum resultado encontrado`,r.textContent=`Não encontramos artigos para “${t}”. Tente outra palavra ou veja as últimas postagens.`)}

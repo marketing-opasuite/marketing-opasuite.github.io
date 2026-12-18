@@ -1,0 +1,1 @@
+import"./newsletter.CCCWBT26.js";import{n as e}from"./lib.D4Ql43kV.js";var t=e(`.mt__f button`);t.forEach(n=>n.addEventListener(`click`,()=>{t.forEach(e=>{e.classList.toggle(`on`,e===n),e.setAttribute(`aria-pressed`,String(e===n))}),e(`.mt>li`).forEach(e=>{e.hidden=n.dataset.f!==`todos`&&e.dataset.t!==n.dataset.f})}));
